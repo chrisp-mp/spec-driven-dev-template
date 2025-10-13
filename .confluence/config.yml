@@ -1,0 +1,175 @@
+# Confluence Configuration
+#
+# IMPORTANT: Store credentials in environment variables, not in this file!
+# Required environment variables:
+#   - CONFLUENCE_USERNAME: Your Confluence username/email
+#   - CONFLUENCE_API_TOKEN: Your Confluence API token
+#
+# To generate an API token:
+# 1. Go to https://id.atlassian.com/manage-profile/security/api-tokens
+# 2. Click "Create API token"
+# 3. Give it a name (e.g., "Project Docs Sync")
+# 4. Copy the token and set it as an environment variable
+
+confluence:
+  # Base URL of your Confluence instance
+  url: "https://your-company.atlassian.net/wiki"
+
+  # API version (v2 recommended)
+  api_version: "v2"
+
+  # Default timeout for API calls (seconds)
+  timeout: 30
+
+  # Retry configuration
+  max_retries: 3
+  retry_delay: 2
+
+# Space Mappings
+# Maps local directories to Confluence spaces
+spaces:
+  requirements:
+    key: HSBCREQ
+    name: "HSBC Portal - Requirements"
+    homepage: requirements/README.md
+    description: "Business and functional requirements for the HSBC Client Portal MVP"
+
+  specifications:
+    key: HSBCSPEC
+    name: "HSBC Portal - Specifications"
+    homepage: specifications/README.md
+    description: "Technical specifications and architecture documentation"
+
+# Jira Configuration (for future Jira integration)
+jira:
+  # Base URL of your Jira instance
+  url: "https://your-company.atlassian.net"
+
+  # Default project for creating issues
+  default_project: "HSBC"
+
+# Jira Field Mappings
+# Maps custom field names to Jira field IDs
+# To find your custom field IDs:
+# 1. Go to Jira Settings > Issues > Custom fields
+# 2. Click on the field name
+# 3. The field ID is in the URL (e.g., customfield_10001)
+jira_field_mappings:
+  deliverable: customfield_10001
+  work_package: customfield_10002
+  complexity: customfield_10003
+  estimated_hours: customfield_10004
+  actual_hours: customfield_10005
+  rag_status: customfield_10006
+
+# Label Transformations
+# Maps local labels to Confluence/Jira labels
+label_mappings:
+  mvp: "MVP-Phase1"
+  backend: "Component-Backend"
+  frontend: "Component-Frontend"
+  api: "Component-API"
+  database: "Component-Database"
+  security: "Security"
+  performance: "Performance"
+  infrastructure: "Infrastructure"
+  documentation: "Documentation"
+
+# User Mappings
+# Maps display names to email addresses for @mentions
+user_mappings:
+  "John Doe": "john.doe@company.com"
+  "Jane Smith": "jane.smith@company.com"
+  "Bob Johnson": "bob.johnson@company.com"
+
+# Microsoft 365 Configuration (Phase 2 - Optional)
+microsoft:
+  # Azure AD tenant ID
+  tenant_id: "your-tenant-id-here"
+
+  # Application (client) ID for Microsoft Graph API
+  client_id: "your-client-id-here"
+
+  # Client secret stored in environment variable:
+  # MICROSOFT_CLIENT_SECRET
+
+  # SharePoint configuration
+  sharepoint:
+    site_url: "https://yourcompany.sharepoint.com/sites/HSBCPortalProject"
+    site_id: "your-site-id-here"
+
+    # SharePoint list names
+    lists:
+      feature_tracker: "Feature Tracker"
+      sprint_summary: "Sprint Summary"
+      raid_log: "RAID Log"
+      budget_tracking: "Budget Tracking"
+
+  # Microsoft Teams configuration
+  teams:
+    webhook_url: "https://yourcompany.webhook.office.com/webhookb2/..."
+    default_channel: "Project Updates"
+
+# Sync Configuration
+sync:
+  # Files or patterns to exclude from sync
+  exclude_patterns:
+    - "**/.gitkeep"
+    - "**/README.md"  # Space homepages handled separately
+    - "**/*.tmp"
+    - "**/*.bak"
+
+  # Only sync files with these extensions
+  include_extensions:
+    - ".md"
+
+  # Dry run mode by default (set to false to enable actual sync)
+  dry_run: true
+
+  # Create pages that don't exist
+  create_missing: true
+
+  # Update existing pages
+  update_existing: true
+
+  # Preserve Confluence page history
+  preserve_history: true
+
+  # Handle deleted files
+  # Options: "orphan" (leave in Confluence), "archive" (move to Archive space), "delete" (remove)
+  deleted_file_strategy: "orphan"
+
+# Validation Configuration
+validation:
+  # Required frontmatter fields
+  required_fields:
+    - title
+    - status
+    - confluence
+
+  # Valid status values
+  valid_statuses:
+    - draft
+    - in-review
+    - approved
+    - implemented
+    - deprecated
+
+  # Check for broken links
+  check_links: true
+
+  # Warn about Confluence-incompatible markdown
+  check_compatibility: true
+
+  # Incompatible markdown features
+  incompatible_features:
+    - mermaid
+    - math  # LaTeX math
+    - footnotes
+    - definition-lists
+
+# Logging Configuration
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/sync.log"

@@ -1,0 +1,98 @@
+name: Validate Documentation
+
+on:
+  pull_request:
+    paths:
+      - '**.md'
+      - '.confluence/config.yml'
+      - 'scripts/**'
+      - '.github/workflows/validate-docs.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - '**.md'
+      - '.confluence/config.yml'
+      - 'scripts/**'
+
+jobs:
+  validate:
+    name: Validate Markdown Documents
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Validate all documents
+        id: validate
+        run: |
+          python scripts/validate_docs.py --check --verbose
+        continue-on-error: true
+
+      - name: Upload validation report
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: validation-report
+          path: |
+            validation-report.txt
+          retention-days: 30
+
+      - name: Comment PR with validation results
+        if: github.event_name == 'pull_request' && steps.validate.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const output = `## Documentation Validation Failed ❌
+
+            Please review the validation errors below and fix them before merging.
+
+            ### Common Fixes:
+            - Ensure all required frontmatter fields are present (title, status, confluence)
+            - Check that status values are valid: draft, in-review, approved, implemented, deprecated
+            - Verify all internal links point to existing files
+            - Remove unsupported markdown features (mermaid, LaTeX math, footnotes)
+
+            ### Run Validation Locally:
+            \`\`\`bash
+            python scripts/validate_docs.py --verbose
+            \`\`\`
+
+            ### Auto-fix Common Issues:
+            \`\`\`bash
+            python scripts/validate_docs.py --fix
+            \`\`\`
+
+            See the [workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) for detailed error messages.
+            `;
+
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: output
+            });
+
+      - name: Fail workflow if validation failed
+        if: steps.validate.outcome == 'failure'
+        run: |
+          echo "::error::Documentation validation failed. Please fix the errors and try again."
+          exit 1
+
+      - name: Validation success
+        if: steps.validate.outcome == 'success'
+        run: |
+          echo "::notice::All documentation passed validation! ✅"

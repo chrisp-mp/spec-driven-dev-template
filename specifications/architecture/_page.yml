@@ -1,0 +1,21 @@
+# Parent Page Configuration
+# This file defines metadata for the Architecture parent page
+
+page:
+  # Page title in Confluence
+  title: "Architecture"
+
+  # Parent page (empty means space homepage)
+  parent: ""
+
+  # Page order (for navigation)
+  order: 1
+
+  # Labels for this page
+  labels:
+    - architecture
+    - system-design
+
+  # Page description (shown in Confluence)
+  description: |
+    System architecture, design decisions, and infrastructure specifications for the HSBC Client Portal.

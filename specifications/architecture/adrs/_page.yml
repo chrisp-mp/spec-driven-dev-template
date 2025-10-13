@@ -1,0 +1,22 @@
+# Parent Page Configuration
+# This file defines metadata for the ADRs parent page
+
+page:
+  # Page title in Confluence
+  title: "Architecture Decision Records"
+
+  # Parent page
+  parent: "Architecture"
+
+  # Page order (for navigation)
+  order: 1
+
+  # Labels for this page
+  labels:
+    - adr
+    - architecture
+    - decisions
+
+  # Page description (shown in Confluence)
+  description: |
+    Architecture Decision Records (ADRs) documenting key technical decisions and their rationale.

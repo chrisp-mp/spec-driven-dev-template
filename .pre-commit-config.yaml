@@ -1,0 +1,50 @@
+# Pre-commit hooks for documentation validation
+# Install: pip install pre-commit && pre-commit install
+# Run manually: pre-commit run --all-files
+
+repos:
+  # Documentation validation
+  - repo: local
+    hooks:
+      - id: validate-docs
+        name: Validate documentation
+        entry: python scripts/validate_docs.py --check
+        language: system
+        files: \.md$
+        pass_filenames: false
+        always_run: false
+
+      - id: validate-changed-docs
+        name: Validate changed documentation
+        entry: bash -c 'python scripts/validate_docs.py --files "$@"' --
+        language: system
+        files: \.md$
+        pass_filenames: true
+
+  # Standard pre-commit hooks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+        files: \.md$
+      - id: end-of-file-fixer
+        files: \.md$
+      - id: check-yaml
+        files: \.(yml|yaml)$
+      - id: check-added-large-files
+        args: ['--maxkb=5000']
+      - id: mixed-line-ending
+        args: ['--fix=lf']
+        files: \.md$
+
+  # YAML linting
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.33.0
+    hooks:
+      - id: yamllint
+        args: ['-d', '{extends: default, rules: {line-length: {max: 120}, document-start: disable}}']
+        files: \.(yml|yaml)$
+
+# Configuration
+fail_fast: false
+default_stages: [commit]

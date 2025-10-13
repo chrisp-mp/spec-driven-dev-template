@@ -1,0 +1,21 @@
+# Parent Page Configuration
+# This file defines metadata for the Features parent page
+
+page:
+  # Page title in Confluence
+  title: "Feature Specifications"
+
+  # Parent page (empty means space homepage)
+  parent: ""
+
+  # Page order (for navigation)
+  order: 2
+
+  # Labels for this page
+  labels:
+    - features
+    - specifications
+
+  # Page description (shown in Confluence)
+  description: |
+    Detailed feature specifications including technical design, APIs, data models, and implementation guidance.

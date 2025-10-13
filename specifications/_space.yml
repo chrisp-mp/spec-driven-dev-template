@@ -1,0 +1,36 @@
+# Confluence Space Configuration
+# This file defines the Confluence space for the technical specifications
+
+space:
+  # Confluence space key (must match config.yml)
+  key: HSBCSPEC
+
+  # Human-readable space name
+  name: "HSBC Portal - Specifications"
+
+  # Space description
+  description: |
+    Technical specifications and architecture documentation for the HSBC Client Portal MVP.
+    This space contains feature specifications, architecture decision records, and technical patterns.
+
+  # Space permissions (optional - usually managed in Confluence)
+  permissions:
+    - role: "Admin"
+      users: ["tech-lead@company.com"]
+    - role: "Editor"
+      groups: ["engineering-team"]
+    - role: "Viewer"
+      groups: ["hsbc-stakeholders"]
+
+  # Labels to apply to all pages in this space
+  default_labels:
+    - specifications
+    - hsbc-portal
+    - technical
+    - mvp
+
+  # Space metadata
+  metadata:
+    owner: "Engineering Team"
+    project: "HSBC Client Portal MVP"
+    status: "Active"

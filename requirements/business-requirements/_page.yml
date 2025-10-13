@@ -1,0 +1,21 @@
+# Parent Page Configuration
+# This file defines metadata for the Business Requirements parent page
+
+page:
+  # Page title in Confluence
+  title: "Business Requirements"
+
+  # Parent page (empty means space homepage)
+  parent: ""
+
+  # Page order (for navigation)
+  order: 1
+
+  # Labels for this page
+  labels:
+    - business-requirements
+    - requirements
+
+  # Page description (shown in Confluence)
+  description: |
+    High-level business requirements, user personas, and use cases for the HSBC Client Portal.
