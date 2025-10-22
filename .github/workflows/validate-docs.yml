@@ -1,10 +1,14 @@
 name: Validate Documentation
 
+# Note: Validation scripts are in .claude/skills/validate-docs/scripts/
+# The scripts/ directory contains backward-compatible wrappers
+
 on:
   pull_request:
     paths:
       - '**.md'
       - '.confluence/config.yml'
+      - '.claude/skills/validate-docs/**'
       - 'scripts/**'
       - '.github/workflows/validate-docs.yml'
   push:
@@ -13,6 +17,7 @@ on:
     paths:
       - '**.md'
       - '.confluence/config.yml'
+      - '.claude/skills/validate-docs/**'
       - 'scripts/**'
 
 jobs:
@@ -38,7 +43,7 @@ jobs:
       - name: Validate all documents
         id: validate
         run: |
-          python scripts/validate_docs.py --check --verbose
+          python .claude/skills/validate-docs/scripts/validate_docs.py --check --verbose
         continue-on-error: true
 
       - name: Upload validation report
@@ -68,12 +73,12 @@ jobs:
 
             ### Run Validation Locally:
             \`\`\`bash
-            python scripts/validate_docs.py --verbose
+            python .claude/skills/validate-docs/scripts/validate_docs.py --verbose
             \`\`\`
 
             ### Auto-fix Common Issues:
             \`\`\`bash
-            python scripts/validate_docs.py --fix
+            python .claude/skills/validate-docs/scripts/validate_docs.py --fix
             \`\`\`
 
             See the [workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) for detailed error messages.

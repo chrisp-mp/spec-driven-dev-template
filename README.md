@@ -1,12 +1,12 @@
-# HSBC Client Portal - Documentation System
+# Project Documentation System Template
 
 A comprehensive, git-native documentation system for AI-first software development that seamlessly migrates to Confluence and integrates with traditional governance reporting.
 
-> 📚 **[View Complete Documentation Index](DOCUMENTATION_INDEX.md)** - Quick access to all specifications and requirements
+> **This is a template repository.** Click "Use this template" to create a new project with this documentation structure.
 
 ## Overview
 
-This repository contains all requirements, specifications, and architecture documentation for the HSBC Client Portal MVP. The documentation system is designed to:
+This template provides a complete documentation system designed to:
 
 - ✅ Support spec-driven, AI-first development workflows
 - ✅ Version control all documentation in Git with markdown
@@ -17,81 +17,169 @@ This repository contains all requirements, specifications, and architecture docu
 
 ## Quick Start
 
-### For Engineers
+### 1. Use This Template
+
+Click the "Use this template" button on GitHub, or:
 
 ```bash
-# 1. Clone the repository
-git clone <repository-url>
-cd shk-hsbc-portal
+git clone https://github.com/yourusername/project-docs-template.git my-new-project
+cd my-new-project
+rm -rf .git
+git init
+```
 
-# 2. Install dependencies
+### 2. Configure Your Project
+
+**Update `.confluence/config.yml`:**
+
+```yaml
+confluence:
+  url: "https://yourcompany.atlassian.net/wiki"
+  cloud_id: "your-cloud-id-here"  # Find at: yourcompany.atlassian.net/_edge/tenant_info
+
+spaces:
+  requirements:
+    key: YOURSPACE              # Your Confluence space key
+    name: "Your Project Name"
+    parent_page: "Project Requirements"
+
+jira:
+  url: "https://yourcompany.atlassian.net"
+  default_project: "PROJ"       # Your Jira project key
+```
+
+**Set Environment Variables:**
+
+```bash
+# Required for Confluence sync
+export CONFLUENCE_USERNAME="your-email@company.com"
+export CONFLUENCE_API_TOKEN="your-api-token"
+```
+
+Generate API token at: https://id.atlassian.com/manage-profile/security/api-tokens
+
+**Update User Mappings:**
+
+In `.confluence/config.yml`, update the `user_mappings` section with your team:
+
+```yaml
+user_mappings:
+  "Your Name":
+    email: "your.email@company.com"
+    account_id: "your-atlassian-account-id"  # From Jira user profile URL
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-# 3. Create a new feature spec from template
+### 4. Start Documenting
+
+**For Engineers:**
+
+```bash
+# Create a new feature spec from template
 cp templates/feature-spec-template.md specifications/features/my-new-feature.md
 
-# 4. Edit the spec, fill in all sections
+# Edit and fill in all sections
 # (Use Claude Code, Cursor, or your favorite editor)
 
-# 5. Validate your spec
-python scripts/validate_docs.py --files specifications/features/my-new-feature.md
+# Validate your spec
+python .claude/skills/validate-docs/scripts/validate_docs.py --files specifications/features/my-new-feature.md
 
-# 6. Commit and create PR
+# Commit and create PR
 git add specifications/features/my-new-feature.md
 git commit -m "Add feature spec for X"
 git push origin feature/my-new-feature
 ```
 
-The PR will automatically:
-- Validate all markdown documents
-- Check for broken links
-- Verify metadata completeness
+**For Product Managers:**
 
-On merge to main:
-- Documentation automatically syncs to Confluence
-- Jira issues can be created (optional)
-- Team notification sent
+Ask Claude: `"Create a BRD for [your requirement]"`
 
-### For Product Managers
+Or use the script:
+```bash
+python .claude/skills/doc-generator/scripts/create_doc.py --type brd --name my-requirement
+```
 
-1. **Browse Documentation:**
-   - 📚 **[Documentation Index](DOCUMENTATION_INDEX.md)** - Complete index with links to all specs
-   - [Requirements](requirements/) - Business and functional requirements
-   - [Specifications](specifications/) - Technical specifications
-   - [Examples](examples/) - Example documents
+**For Stakeholders:**
 
-2. **Create New Requirement:**
-   ```bash
-   cp templates/requirement-template.md requirements/business-requirements/my-requirement.md
-   # Edit the file, validate, and commit
-   ```
+- Browse markdown files directly in GitHub
+- View in Confluence after sync
+- Access automated reports (Excel, PowerPoint)
 
-3. **Track Progress:**
-   - Document status tracked in frontmatter (draft, in-review, approved, implemented)
-   - View in Confluence after sync
-   - Link to Jira for issue tracking
+## Claude Code Skills
 
-### For Stakeholders
+This template includes three specialized Claude Code skills that make documentation management effortless:
 
-- **View in GitHub:** Browse markdown files directly
-  - 📚 Start with [Documentation Index](DOCUMENTATION_INDEX.md) for overview
-- **View in Confluence:** After sync, all docs available in Confluence spaces
-- **Reports:** Automated Excel and PowerPoint reports generated weekly
+### 🔍 Validate Documentation
+
+Automatically validates markdown files for proper structure and metadata.
+
+```
+Ask Claude: "Validate my documentation"
+```
+
+Features:
+- Frontmatter validation (required fields, YAML syntax)
+- Cross-reference checking (finds broken links)
+- Confluence compatibility checks
+- Auto-fix for common issues
+
+[Learn more →](.claude/skills/validate-docs/SKILL.md)
+
+### ☁️ Confluence Sync
+
+Syncs validated markdown to Confluence spaces with proper formatting.
+
+```
+Ask Claude: "Sync the feature specs to Confluence"
+```
+
+Features:
+- Markdown to Confluence conversion
+- Page hierarchy management
+- Metadata and label application
+- Dry-run mode for testing
+
+[Learn more →](.claude/skills/confluence-sync/SKILL.md)
+
+### 📝 Documentation Generator
+
+Creates new documents from templates with proper structure.
+
+```
+Ask Claude: "Create a feature spec for user authentication"
+```
+
+Features:
+- Template selection guidance
+- Automatic frontmatter generation
+- File naming and location management
+- Integration with validation
+
+[Learn more →](.claude/skills/doc-generator/SKILL.md)
+
+**Using the Skills**: Simply ask Claude naturally - the skills activate automatically based on your request. For detailed documentation, see [.claude/skills/README.md](.claude/skills/README.md).
 
 ## Project Structure
 
 ```
-shk-hsbc-portal/
+your-project/
+├── .claude/
+│   └── skills/                       # Claude Code skills
+│       ├── validate-docs/            # Documentation validation skill
+│       ├── confluence-sync/          # Confluence sync skill
+│       ├── doc-generator/            # Document creation skill
+│       └── README.md                 # Skills documentation
 ├── .confluence/
 │   └── config.yml                    # Confluence and integration configuration
 ├── .github/
 │   └── workflows/
 │       ├── validate-docs.yml         # PR validation
 │       └── confluence-sync.yml       # Auto-sync on merge
-├── scripts/
-│   ├── validate_docs.py              # Document validation
-│   ├── convert_to_confluence.py      # Confluence sync
-│   └── utils/                        # Helper modules
 ├── templates/
 │   ├── feature-spec-template.md      # Feature specification template
 │   ├── adr-template.md               # Architecture decision template
@@ -99,10 +187,12 @@ shk-hsbc-portal/
 │   └── technical-pattern-template.md # Technical pattern template
 ├── requirements/
 │   ├── README.md                     # Requirements space homepage
+│   ├── _space.yml                    # Space configuration
 │   ├── business-requirements/        # Business requirements
 │   └── functional-requirements/      # Functional requirements
 ├── specifications/
 │   ├── README.md                     # Specifications space homepage
+│   ├── _space.yml                    # Space configuration
 │   ├── architecture/                 # Architecture docs
 │   │   └── adrs/                     # Architecture Decision Records
 │   ├── features/                     # Feature specifications
@@ -198,16 +288,16 @@ All documents are validated on PR:
 
 ```bash
 # Validate all documents
-python scripts/validate_docs.py
+python .claude/skills/validate-docs/scripts/validate_docs.py
 
 # Validate specific files
-python scripts/validate_docs.py --files path/to/doc.md
+python .claude/skills/validate-docs/scripts/validate_docs.py --files path/to/doc.md
 
 # Verbose output
-python scripts/validate_docs.py --verbose
+python .claude/skills/validate-docs/scripts/validate_docs.py --verbose
 
 # Auto-fix common issues
-python scripts/validate_docs.py --fix
+python .claude/skills/validate-docs/scripts/validate_docs.py --fix
 ```
 
 **Validation Checks:**
@@ -224,16 +314,16 @@ Documentation syncs to Confluence automatically on merge to main:
 
 ```bash
 # Manual sync (dry-run)
-python scripts/convert_to_confluence.py --dry-run
+python .claude/skills/confluence-sync/scripts/convert_to_confluence.py --dry-run
 
 # Manual sync (for real)
-python scripts/convert_to_confluence.py
+python .claude/skills/confluence-sync/scripts/convert_to_confluence.py
 
 # Sync specific files
-python scripts/convert_to_confluence.py --files path/to/doc.md
+python .claude/skills/confluence-sync/scripts/convert_to_confluence.py --files path/to/doc.md
 
 # Force update even if unchanged
-python scripts/convert_to_confluence.py --force
+python .claude/skills/confluence-sync/scripts/convert_to_confluence.py --force
 ```
 
 **Sync Process:**
@@ -252,13 +342,13 @@ All documents require YAML frontmatter:
 ---
 # Confluence Configuration
 confluence:
-  space: HSBCSPEC              # Space key
+  space: PROJSPEC              # Space key
   parent: Features             # Parent page title
   labels: [feature, mvp]       # Page labels
 
 # Jira Configuration (optional)
 jira:
-  project: HSBC                # Project key
+  project: PROJ                # Project key
   issue_type: Epic             # Issue type
   components: [Backend]        # Components
   labels: [feature]            # Labels
@@ -268,8 +358,8 @@ title: "Feature: My Feature"
 status: draft                  # draft, in-review, approved, implemented
 version: 1.0
 author: Your Name
-created: 2025-10-07
-last_updated: 2025-10-07
+created: 2025-10-22
+last_updated: 2025-10-22
 reviewers: [Reviewer1, Reviewer2]
 related_docs:
   - path/to/related-doc.md
@@ -311,30 +401,27 @@ Open a feature spec in your editor and Copilot will:
 
 ## Configuration
 
-### Confluence Setup
+### Finding Your Confluence Cloud ID
 
-Edit `.confluence/config.yml`:
+1. Navigate to: `https://yourcompany.atlassian.net/_edge/tenant_info`
+2. Copy the `cloudId` value
+3. Add to `.confluence/config.yml`
 
-```yaml
-confluence:
-  url: "https://your-company.atlassian.net/wiki"
-  # Set environment variables:
-  # CONFLUENCE_USERNAME
-  # CONFLUENCE_API_TOKEN
-```
+### Finding Jira Custom Field IDs
 
-Generate API token: https://id.atlassian.com/manage-profile/security/api-tokens
-
-### Environment Variables
+Use the Jira REST API:
 
 ```bash
-# Required for Confluence sync
-export CONFLUENCE_USERNAME="your-email@company.com"
-export CONFLUENCE_API_TOKEN="your-api-token"
-
-# Optional: Microsoft 365 integration
-export MICROSOFT_CLIENT_SECRET="your-secret"
+curl -u your-email@company.com:your-api-token \
+  https://yourcompany.atlassian.net/rest/api/3/field \
+  | jq '.[] | select(.custom==true) | {id, name}'
 ```
+
+### Finding Atlassian Account IDs
+
+1. Go to Jira > People
+2. Click on a user
+3. Copy account ID from the URL: `accountId=XXXXXX`
 
 ## Documentation Standards
 
@@ -362,26 +449,6 @@ export MICROSOFT_CLIENT_SECRET="your-secret"
 - Show error handling
 - Include tests
 
-## Development Workflow
-
-### For Feature Development
-
-1. **Read the feature spec** completely
-2. **Understand the context** - Review linked requirements and ADRs
-3. **Follow AI build instructions** - Step-by-step implementation guide
-4. **Implement** - Write code following patterns
-5. **Test** - Validate against acceptance criteria
-6. **Update docs** - Keep spec current with implementation
-
-### For Documentation Updates
-
-1. **Create feature branch** - `doc/update-feature-spec`
-2. **Make changes** - Edit markdown files
-3. **Validate** - Run validation script
-4. **Commit and push** - Create PR
-5. **Review** - Get stakeholder approval
-6. **Merge** - Auto-syncs to Confluence
-
 ## Troubleshooting
 
 ### Validation Errors
@@ -406,53 +473,56 @@ export MICROSOFT_CLIENT_SECRET="your-secret"
 **Issue:** "Invalid Confluence storage format"
 **Fix:** Check for unsupported markdown features (mermaid, math)
 
+## GitHub Actions Setup
+
+After creating your repository from this template:
+
+1. **Add Repository Secrets:**
+   - Go to Settings > Secrets and variables > Actions
+   - Add `CONFLUENCE_USERNAME` (your email)
+   - Add `CONFLUENCE_API_TOKEN` (from Atlassian)
+
+2. **Enable GitHub Actions:**
+   - Go to Actions tab
+   - Enable workflows if prompted
+
+3. **Test Validation:**
+   - Create a test PR
+   - Verify validation workflow runs
+
+4. **Test Sync (optional):**
+   - Set `sync.dry_run: false` in `.confluence/config.yml`
+   - Merge a PR to main
+   - Check Confluence for synced pages
+
+## Customization
+
+### Adding New Document Types
+
+1. Create template in `templates/`
+2. Add example in `examples/`
+3. Update `doc-generator` skill configuration
+4. Update validation rules if needed
+
+### Extending Validation
+
+Edit `.claude/skills/validate-docs/scripts/utils/validators.py` to add custom validation rules.
+
+### Custom Confluence Macros
+
+Edit `.claude/skills/confluence-sync/scripts/utils/markdown_converter.py` to add custom markdown → Confluence macro conversions.
+
 ## Additional Resources
 
 - [Setup Guide](docs/setup-guide.md) - Detailed setup instructions
 - [User Guide](docs/user-guide.md) - Creating and managing specs
 - [Developer Guide](docs/developer-guide.md) - Extending the system
 - [API Configuration](docs/api-configuration.md) - API setup details
-
-## Support
-
-- **Issues:** [GitHub Issues](link-to-issues)
-- **Questions:** [Slack #project-docs](link)
-- **Documentation:** [docs/](docs/)
-
-## License
-
-[Your License]
-
----
-
-## Project Status
-
-**Phase 1: Foundation** ✅ Complete
-- ✅ Directory structure created
-- ✅ Templates implemented (4 comprehensive templates)
-- ✅ Example documents created (3 complete examples)
-- ✅ Configuration files ready
-- ✅ 7 comprehensive specifications created (5,496 lines)
-
-**Phase 2: Validation** ✅ Complete
-- ✅ Validation utility modules (config_loader, markdown_parser, validators)
-- ✅ Main validation script (validate_docs.py) with CLI interface
-- ✅ Pre-commit hooks (.pre-commit-config.yaml)
-- ✅ GitHub Actions workflow (validate-docs.yml)
-- ✅ Tested and working on 19 documents
-
-**Phase 3: Confluence Sync** 📋 Next
-- ⏳ Markdown to Confluence HTML converter
-- ⏳ Confluence API wrapper
-- ⏳ Sync automation with dry-run mode
-- ⏳ Cross-reference resolution
-
-**Phase 4: Microsoft Integration** 📋 Planned
-- ⏳ SharePoint sync
-- ⏳ Report generation (Excel, PowerPoint)
-- ⏳ Teams notifications
+- [Skills Documentation](.claude/skills/README.md) - Claude Code skills
 
 ## Contributing
+
+Contributions welcome! Please:
 
 1. Fork the repository
 2. Create a feature branch
@@ -460,13 +530,42 @@ export MICROSOFT_CLIENT_SECRET="your-secret"
 4. Run validation
 5. Submit a pull request
 
-## Authors
+## Support
 
-- **Technical Team** - Prive + Synthesis
-- **Product Team** - HSBC Asset Management
+- **Issues:** [GitHub Issues](https://github.com/yourusername/project-docs-template/issues)
+- **Discussions:** [GitHub Discussions](https://github.com/yourusername/project-docs-template/discussions)
+- **Documentation:** [docs/](docs/)
+
+## License
+
+MIT License - See [LICENSE](LICENSE) file for details
 
 ## Acknowledgments
 
 - Inspired by AI-first development practices
 - Built for modern, cloud-native architectures
 - Designed for seamless Confluence integration
+- Optimized for Claude Code and GitHub Copilot
+
+---
+
+## Template Features
+
+✅ **Complete Directory Structure** - Ready to use
+✅ **4 Comprehensive Templates** - Feature specs, BRDs, ADRs, patterns
+✅ **3 Claude Code Skills** - Validation, sync, generation
+✅ **GitHub Actions** - Automated validation and sync
+✅ **Example Documents** - Real-world examples to follow
+✅ **Configuration Files** - Pre-configured with sensible defaults
+✅ **Documentation** - Complete setup and usage guides
+
+## Next Steps
+
+1. **Use this template** to create your project
+2. **Configure** `.confluence/config.yml` with your details
+3. **Set environment variables** for Confluence API
+4. **Start documenting** using templates and Claude Code
+5. **Enable GitHub Actions** for automation
+6. **Invite your team** and start collaborating
+
+Happy documenting! 📝

@@ -1,36 +1,40 @@
-# Confluence Space Configuration
-# This file defines the Confluence space for the technical specifications
+# Confluence Space Configuration for Specifications
+# This maps the specifications/ directory to a Confluence space
 
 space:
-  # Confluence space key (must match config.yml)
-  key: HSBCSPEC
+  key: SD                                    # Confluence space key
+  name: "Software Development"               # Confluence space name
+  description: "Technical specifications and architecture documentation"
 
-  # Human-readable space name
-  name: "HSBC Portal - Specifications"
+  # Parent page in Confluence under which all specifications will be organized
+  parent_page: "Project Specifications"
 
-  # Space description
-  description: |
-    Technical specifications and architecture documentation for the HSBC Client Portal MVP.
-    This space contains feature specifications, architecture decision records, and technical patterns.
+# Page hierarchy within this space
+pages:
+  - name: "Architecture"
+    path: architecture/
+    description: "System architecture and design decisions"
 
-  # Space permissions (optional - usually managed in Confluence)
-  permissions:
-    - role: "Admin"
-      users: ["tech-lead@company.com"]
-    - role: "Editor"
-      groups: ["engineering-team"]
-    - role: "Viewer"
-      groups: ["hsbc-stakeholders"]
+  - name: "Architecture Decision Records"
+    path: architecture/adrs/
+    description: "ADRs documenting significant technical decisions"
 
-  # Labels to apply to all pages in this space
-  default_labels:
-    - specifications
-    - hsbc-portal
-    - technical
-    - mvp
+  - name: "Features"
+    path: features/
+    description: "Detailed feature specifications"
 
-  # Space metadata
-  metadata:
-    owner: "Engineering Team"
-    project: "HSBC Client Portal MVP"
-    status: "Active"
+  - name: "Technical Patterns"
+    path: technical-patterns/
+    description: "Reusable implementation patterns and best practices"
+
+# Default labels for all pages in this space
+default_labels:
+  - specifications
+  - technical
+  - documentation
+
+# Sync settings
+sync:
+  enabled: true
+  create_missing: true
+  update_existing: true

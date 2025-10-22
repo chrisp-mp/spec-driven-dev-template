@@ -350,41 +350,41 @@ microsoft:
 
 ```bash
 # Basic validation
-python scripts/validate_docs.py
+python .claude/skills/validate-docs/scripts/validate_docs.py
 
 # Validate specific directory
-python scripts/validate_docs.py --dir specifications/features
+python .claude/skills/validate-docs/scripts/validate_docs.py --dir specifications/features
 
 # Verbose output
-python scripts/validate_docs.py --verbose
+python .claude/skills/validate-docs/scripts/validate_docs.py --verbose
 
 # Auto-fix common issues
-python scripts/validate_docs.py --fix
+python .claude/skills/validate-docs/scripts/validate_docs.py --fix
 
 # Check specific files
-python scripts/validate_docs.py --files spec1.md spec2.md
+python .claude/skills/validate-docs/scripts/validate_docs.py --files spec1.md spec2.md
 ```
 
 ### convert_to_confluence.py
 
 ```bash
 # Full sync (dry-run)
-python scripts/convert_to_confluence.py --dry-run
+python .claude/skills/confluence-sync/scripts/convert_to_confluence.py --dry-run
 
 # Full sync (for real)
-python scripts/convert_to_confluence.py
+python .claude/skills/confluence-sync/scripts/convert_to_confluence.py
 
 # Sync specific space
-python scripts/convert_to_confluence.py --space PROJSPECS
+python .claude/skills/confluence-sync/scripts/convert_to_confluence.py --space PROJSPECS
 
 # Sync specific files
-python scripts/convert_to_confluence.py --files specifications/features/task-management.md
+python .claude/skills/confluence-sync/scripts/convert_to_confluence.py --files specifications/features/task-management.md
 
 # Force update (even if content unchanged)
-python scripts/convert_to_confluence.py --force
+python .claude/skills/confluence-sync/scripts/convert_to_confluence.py --force
 
 # Verbose output
-python scripts/convert_to_confluence.py --verbose
+python .claude/skills/confluence-sync/scripts/convert_to_confluence.py --verbose
 ```
 
 ## Testing Requirements

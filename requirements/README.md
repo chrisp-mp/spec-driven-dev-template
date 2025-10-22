@@ -1,98 +1,56 @@
-# HSBC Portal - Requirements
+# Requirements
 
-This space contains business and functional requirements for the HSBC Client Portal MVP.
+This space contains all business and functional requirements for the project.
 
-## Overview
+## Organization
 
-The HSBC Client Portal is a unified, secure platform for HSBC Asset Management teams to manage client interactions, mandate onboarding, and reporting workflows. This space documents all business requirements, user stories, and functional specifications that drive the portal development.
+### Business Requirements
+High-level business needs, objectives, and strategic requirements.
 
-## Contents
+**Location**: `business-requirements/`
 
-### [Business Requirements](business-requirements/)
+Documents in this section should answer:
+- What business problem are we solving?
+- Who are the users and what are their needs?
+- What are the expected business outcomes?
+- What are the success metrics?
 
-High-level business requirements, user personas, use cases, and success criteria.
+### Functional Requirements
+Detailed functional requirements derived from business needs.
 
-**Key Documents:**
-- Unified Client Portal requirement
-- User personas and research
-- Business case and ROI analysis
+**Location**: `functional-requirements/`
 
-### [Functional Requirements](functional-requirements/)
-
-Detailed functional specifications including:
-- Feature requirements
-- User stories
-- Acceptance criteria
-- Integration requirements
-
-## Document Organization
-
-All requirements documents follow a standard structure:
-
-1. **Executive Summary** - Brief overview and priority
-2. **Problem Statement** - Current situation and desired outcome
-3. **Stakeholders** - Who is involved and impacted
-4. **Use Cases** - Detailed scenarios of system usage
-5. **Requirements** - Specific, testable requirements
-6. **Success Metrics** - How we measure success
-7. **Constraints & Assumptions** - Limitations and dependencies
-
-## How to Use This Space
-
-### For Product Managers
-
-- Start with business requirements to understand the big picture
-- Use templates to create new requirement documents
-- Link requirements to related specifications
-- Track requirement status through frontmatter metadata
-
-### For Developers
-
-- Review functional requirements before starting feature development
-- Use requirements to understand acceptance criteria
-- Link feature specs back to requirements for traceability
-- Reference user stories during sprint planning
-
-### For Stakeholders
-
-- Business requirements provide high-level view of project goals
-- Use cases demonstrate how users will interact with the system
-- Success metrics show how we measure project success
+Documents in this section should answer:
+- What must the system do?
+- What are the specific capabilities required?
+- What are the user workflows and interactions?
+- What are the acceptance criteria?
 
 ## Creating New Requirements
 
-1. **Choose a template:**
-   - [Business Requirement Template](../templates/requirement-template.md) - For high-level business needs
-   - [Feature Specification Template](../templates/feature-spec-template.md) - For detailed feature requirements
+Use the doc-generator skill or copy from templates:
 
-2. **Follow the template structure** - Ensure all required sections are completed
+```bash
+# Create a business requirement
+python .claude/skills/doc-generator/scripts/create_doc.py \
+  --type brd \
+  --name my-requirement \
+  --title "My Business Requirement"
 
-3. **Add proper metadata** - Include confluence and jira metadata in frontmatter
+# Or ask Claude
+"Create a BRD for [your requirement]"
+```
 
-4. **Link related documents** - Reference architecture docs, feature specs, etc.
+## Validation
 
-5. **Get stakeholder review** - Update reviewers field and track approvals
+Validate requirements before committing:
 
-6. **Validate before committing** - Run validation script to check formatting
+```bash
+python .claude/skills/validate-docs/scripts/validate_docs.py --dir requirements/
+```
 
-## Document Status
+## Related Documentation
 
-Requirements can have the following statuses:
-
-- **draft** - Initial creation, not yet reviewed
-- **in-review** - Under stakeholder review
-- **approved** - Approved and ready for implementation
-- **implemented** - Requirement has been built and deployed
-
-Track status in the document frontmatter and update as the requirement progresses.
-
-## Related Spaces
-
-- [Specifications](../specifications/) - Technical specifications and architecture
-- [Examples](../examples/) - Example documents showing best practices
-
-## Questions or Feedback
-
-For questions about requirements or to suggest improvements:
-- Contact Product Manager: [product-manager@company.com]
-- Open an issue: [Link to issue tracker]
+- [Specifications](../specifications/) - Technical specifications based on these requirements
+- [Templates](../templates/) - Templates for creating new requirements
+- [Examples](../examples/) - Example requirements documents

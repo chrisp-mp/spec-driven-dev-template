@@ -13,7 +13,11 @@
 
 confluence:
   # Base URL of your Confluence instance
-  url: "https://your-company.atlassian.net/wiki"
+  url: "https://yourcompany.atlassian.net/wiki"
+
+  # Cloud ID (used by MCP integration)
+  # Find this at: https://yourcompany.atlassian.net/_edge/tenant_info
+  cloud_id: "your-cloud-id-here"
 
   # API version (v2 recommended)
   api_version: "v2"
@@ -29,38 +33,69 @@ confluence:
 # Maps local directories to Confluence spaces
 spaces:
   requirements:
-    key: HSBCREQ
-    name: "HSBC Portal - Requirements"
+    key: PROJREQ                              # Your Confluence space key
+    name: "Project Requirements"               # Space name
     homepage: requirements/README.md
-    description: "Business and functional requirements for the HSBC Client Portal MVP"
+    description: "Business and functional requirements"
+    parent_page: "Project Requirements"        # Parent page title in space
 
   specifications:
-    key: HSBCSPEC
-    name: "HSBC Portal - Specifications"
+    key: PROJSPEC                              # Your Confluence space key
+    name: "Project Specifications"             # Space name
     homepage: specifications/README.md
     description: "Technical specifications and architecture documentation"
+    parent_page: "Project Specifications"      # Parent page title in space
 
-# Jira Configuration (for future Jira integration)
+# Jira Configuration
 jira:
   # Base URL of your Jira instance
-  url: "https://your-company.atlassian.net"
+  url: "https://yourcompany.atlassian.net"
+
+  # Cloud ID (same as Confluence)
+  cloud_id: "your-cloud-id-here"
 
   # Default project for creating issues
-  default_project: "HSBC"
+  default_project: "PROJ"
+
+  # Project details
+  project_id: "10000"
+  project_name: "your-project-name"
+
+  # Available issue types (get IDs from your Jira instance)
+  issue_types:
+    epic: "10001"
+    subtask: "10002"
+    task: "10003"
+    story: "10004"
+    feature: "10005"
 
 # Jira Field Mappings
 # Maps custom field names to Jira field IDs
-# To find your custom field IDs:
-# 1. Go to Jira Settings > Issues > Custom fields
-# 2. Click on the field name
-# 3. The field ID is in the URL (e.g., customfield_10001)
+# To find custom field IDs, use Jira REST API: /rest/api/3/field
 jira_field_mappings:
-  deliverable: customfield_10001
-  work_package: customfield_10002
-  complexity: customfield_10003
-  estimated_hours: customfield_10004
-  actual_hours: customfield_10005
-  rag_status: customfield_10006
+  # Standard Jira fields (no customfield prefix needed)
+  summary: summary
+  description: description
+  assignee: assignee
+  reporter: reporter
+  labels: labels
+  due_date: duedate
+  parent: parent
+
+  # Custom fields (update with your actual field IDs)
+  development: customfield_10000
+  team: customfield_10001
+  start_date: customfield_10015
+  story_points: customfield_10016
+  sprint: customfield_10020
+
+  # Additional custom fields - add as needed:
+  # deliverable: customfield_XXXXX
+  # work_package: customfield_XXXXX
+  # complexity: customfield_XXXXX
+  # estimated_hours: customfield_XXXXX
+  # actual_hours: customfield_XXXXX
+  # rag_status: customfield_XXXXX
 
 # Label Transformations
 # Maps local labels to Confluence/Jira labels
@@ -76,11 +111,16 @@ label_mappings:
   documentation: "Documentation"
 
 # User Mappings
-# Maps display names to email addresses for @mentions
+# Maps display names to Atlassian account IDs and email addresses for @mentions
+# To find account IDs: Jira > People > Click user > Copy account ID from URL
 user_mappings:
-  "John Doe": "john.doe@company.com"
-  "Jane Smith": "jane.smith@company.com"
-  "Bob Johnson": "bob.johnson@company.com"
+  "Your Name":
+    email: "your.email@company.com"
+    account_id: "your-atlassian-account-id"
+  # Add additional team members here:
+  # "Team Member Name":
+  #   email: "member@company.com"
+  #   account_id: "account-id-from-jira"
 
 # Microsoft 365 Configuration (Phase 2 - Optional)
 microsoft:
@@ -95,7 +135,7 @@ microsoft:
 
   # SharePoint configuration
   sharepoint:
-    site_url: "https://yourcompany.sharepoint.com/sites/HSBCPortalProject"
+    site_url: "https://yourcompany.sharepoint.com/sites/ProjectSite"
     site_id: "your-site-id-here"
 
     # SharePoint list names

@@ -1,22 +1,3 @@
-# Parent Page Configuration
-# This file defines metadata for the Technical Patterns parent page
-
-page:
-  # Page title in Confluence
-  title: "Technical Patterns"
-
-  # Parent page (empty means space homepage)
-  parent: ""
-
-  # Page order (for navigation)
-  order: 3
-
-  # Labels for this page
-  labels:
-    - patterns
-    - best-practices
-    - technical
-
-  # Page description (shown in Confluence)
-  description: |
-    Reusable technical patterns, code examples, and implementation guidelines for common scenarios.
+# Page configuration for Technical Patterns
+title: "Technical Patterns"
+order: 3
